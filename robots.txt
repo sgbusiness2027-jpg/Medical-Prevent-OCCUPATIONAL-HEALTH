@@ -1,0 +1,9 @@
+# robots.txt — Медикъл Превент (домейнът по-долу е примерен)
+User-agent: *
+Allow: /
+
+# Exclude 404 error page from search engine index
+Disallow: /404.html
+
+# Sitemap reference
+Sitemap: https://ergomed.bg/sitemap.xml
