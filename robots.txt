@@ -1,4 +1,4 @@
-# robots.txt — Медикъл Превент (домейнът по-долу е примерен)
+# robots.txt — Медикъл Превент (временен адрес в GitHub Pages; при домейн сменете адреса долу)
 User-agent: *
 Allow: /
 
@@ -6,4 +6,4 @@ Allow: /
 Disallow: /404.html
 
 # Sitemap reference
-Sitemap: https://ergomed.bg/sitemap.xml
+Sitemap: https://sgbusiness2027-jpg.github.io/Medical-Prevent-OCCUPATIONAL-HEALTH/sitemap.xml
