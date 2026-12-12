@@ -297,12 +297,68 @@ p:last-child {
   background: rgba(242, 245, 248, 0.98);
 }
 
+/* Горна лента на цялата ширина: име най-вляво, телефон най-вдясно,
+   менюто е центрирано между тях */
 .site-header .container {
-  display: flex;
+  max-width: none;
+  padding: 0 clamp(20px, 3vw, 48px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
   height: 86px;
   transition: height 0.2s ease;
+}
+
+.site-header .wordmark {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.site-header .main-nav {
+  grid-column: 2;
+  justify-self: center;
+  margin: 0 24px;
+}
+
+.site-header .nav-cta {
+  grid-column: 3;
+  justify-self: end;
+}
+
+/* На по-тесни лаптопи няма място за подзаглавието до името */
+@media (max-width: 1180px) {
+  .site-header .wordmark {
+    white-space: nowrap;
+  }
+
+  .site-header .wordmark span {
+    display: none;
+  }
+
+  .site-header .main-nav {
+    margin: 0 16px;
+  }
+
+  .site-header .main-nav ul {
+    gap: 20px;
+  }
+}
+
+/* Най-тесните лаптопи: телефонът е само икона */
+@media (max-width: 1040px) {
+  .site-header .phone-link {
+    font-size: 0;
+    gap: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .site-header .phone-link .phone-icon {
+    width: 19px;
+    height: 19px;
+  }
 }
 
 .site-header.header-scrolled .container {
@@ -2163,6 +2219,10 @@ form.contact-form {
     height: 74px;
   }
 
+  .site-header .container {
+    padding: 0 16px;
+  }
+
   body.nav-open .main-nav {
     top: 74px;
     height: calc(100vh - 74px);
@@ -3109,4 +3169,180 @@ form[aria-busy="true"] button {
   color: var(--color-ink-soft);
   margin: 0;
   line-height: 1.5;
+}
+
+/* =========================================================
+   Подобрения за телефон
+   ========================================================= */
+
+/* Разстояние между голямото заглавие и текста под него (на всички екрани) */
+.page-head h1 {
+  margin-bottom: 16px;
+}
+
+.cta-band h2 {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  /* Бутонът „нагоре“ се крие — долу има лента с „Обади се“ и „Запитване“ */
+  .scroll-top-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  /* По-малки отстъпи между секциите */
+  section {
+    padding: 48px 0;
+  }
+
+  .section-head {
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    gap: 10px;
+  }
+
+  .page-head h1 {
+    margin-bottom: 12px;
+  }
+
+  /* Начало: по-малко заглавие, без принудителния нов ред */
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero h1 br {
+    display: none;
+  }
+
+  /* „Разгледай услугите“ като бутон с рамка */
+  .hero-actions .text-link {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    padding: 12px 20px;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  /* Услугите като компактни карти: иконата до заглавието */
+  .service-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: calc(var(--radius) * 1.5);
+  }
+
+  .service-row > div:first-child {
+    grid-row: span 2;
+  }
+
+  .service-row .icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .service-row h3 {
+    font-size: 1.12rem;
+    margin-bottom: 6px;
+  }
+
+  .service-row p {
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .service-row .service-link {
+    grid-column: 2;
+    margin-top: 10px;
+  }
+
+  /* Принципите в „За нас“ и на началната страница — по-плътно */
+  .principle {
+    padding: 16px 0;
+    gap: 14px;
+  }
+
+  /* Партньори: равни етикети в две колони */
+  .partners-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 28px;
+    margin-top: 28px;
+  }
+
+  .partner-mark {
+    text-align: center;
+    padding: 11px 10px;
+    font-size: 0.95rem;
+  }
+
+  .partner-mark:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Блог: етикетите не се разтягат на цялата ширина */
+  .blog-item {
+    padding: 22px 4px;
+  }
+
+  .blog-item .meta,
+  .blog-item .coming-soon {
+    justify-self: start;
+  }
+
+  /* Долна част: описанието и контактите на цял ред, „Услуги“ и „Компания“ една до друга */
+  .site-footer {
+    padding: 44px 0 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+    padding-bottom: 30px;
+  }
+
+  .footer-grid > div:first-child,
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Лентата под видеото */
+  .intro-band {
+    padding: 28px 0;
+  }
+
+  /* Блог и въпроси — по-плътни карти */
+  .blog-item {
+    gap: 8px;
+    padding: 18px 4px;
+  }
+
+  .blog-item h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+
+  .blog-item p,
+  .principle p,
+  .section-head p {
+    font-size: 0.95rem;
+  }
+
+  .faq-list {
+    gap: 8px;
+  }
+
+  .faq-item summary {
+    padding: 14px 16px;
+  }
+
+  .cta-band .container {
+    gap: 24px;
+  }
 }
