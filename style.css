@@ -1415,10 +1415,10 @@ section {
 
 @media (max-width: 600px) {
   .page-head.page-head--contacts {
-    /* На телефон снимката е 1.8 пъти по-широка от екрана, за да не са иконите миниатюрни */
-    --contacts-img-h: calc(100vw * 0.4208 * 1.8);
-    background-size: 100% 100%, 180% auto;
-    background-position: 0 0, 30% bottom;
+    /* На телефон снимката е 1.3 пъти по-широка от екрана, за да не са иконите миниатюрни */
+    --contacts-img-h: calc(100vw * 0.4208 * 1.3);
+    background-size: 100% 100%, 130% auto;
+    background-position: 0 0, 25% bottom;
   }
 }
 
@@ -3344,5 +3344,42 @@ form[aria-busy="true"] button {
 
   .cta-band .container {
     gap: 24px;
+  }
+}
+
+/* =========================================================
+   Снимките в горната част на телефон: лента над текста
+   (вместо силно увеличен фон зад текста)
+   ========================================================= */
+@media (max-width: 760px) {
+  .page-head.page-head-photo {
+    --ph-img: url('trudova-medicina-bg.jpg');
+    --ph-pos: right center;
+    --ph-band: 46vw;
+    position: relative;
+    background-image: linear-gradient(165deg, #22394F 0%, #2C4966 100%);
+    background-size: auto;
+    background-position: 0 0;
+    padding-top: calc(var(--ph-band) + 28px);
+  }
+
+  .page-head.page-head-photo--blog {
+    --ph-img: url('blog-bg.jpg');
+    --ph-pos: 78% center;
+  }
+
+  .page-head.page-head-photo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--ph-band);
+    background-image:
+      linear-gradient(180deg, rgba(34, 57, 79, 0) 55%, rgba(34, 57, 79, 0.85) 100%),
+      var(--ph-img);
+    background-size: auto, cover;
+    background-position: 0 0, var(--ph-pos);
+    background-repeat: no-repeat;
   }
 }
