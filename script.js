@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initActiveLinks();
   initContactForm();
   initFeedbackForm();
+  initCollapsibleLists();
   initScrollEffects();
   initHeroVideo();
   initStickyMobileCTA();
@@ -445,6 +446,38 @@ function initFeedbackForm() {
   });
 }
 
+/**
+ * Дълги списъци в страниците за услугите — на телефон се показват първите 6 точки
+ * и бутон „Покажи всички“. На компютър бутонът е скрит и списъкът е цял.
+ */
+function initCollapsibleLists() {
+  const VISIBLE = 6;
+  document.querySelectorAll('.service-items-list').forEach(function (list) {
+    const total = list.children.length;
+    if (total <= VISIBLE + 2) return;
+
+    list.classList.add('is-collapsible', 'is-collapsed');
+    if (!list.id) list.id = 'list-' + Math.random().toString(36).slice(2, 8);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'list-toggle';
+    btn.setAttribute('aria-controls', list.id);
+    btn.setAttribute('aria-expanded', 'false');
+    const closedText = 'Покажи всички ' + total + ' точки';
+    btn.textContent = closedText;
+
+    btn.addEventListener('click', function () {
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.textContent = collapsed ? closedText : 'Скрий';
+      if (collapsed) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    list.insertAdjacentElement('afterend', btn);
+  });
+}
+
 function setFieldError(input, message) {
   if (!input) return;
   const field = input.closest('.field');
@@ -793,7 +826,7 @@ function initCookieConsent() {
       '  <span>Управление на „бисквитките“</span>',
       '</div>',
       '<div class="cookie-banner-text">',
-      '  Използваме „бисквитки“ за техническа изправност на сайта и за анонимни статистически данни за подобряване на потребителското изживяване, съгласно нашата <a class="text-link" href="politika-poveritelnost.html">политика за поверителност</a>.',
+      '  Използваме „бисквитки“ за работата на сайта и за анонимна статистика. Повече в <a class="text-link" href="politika-poveritelnost.html">политиката за поверителност</a>.',
       '</div>',
       '<div class="cookie-banner-actions">',
       '  <button type="button" class="cookie-btn cookie-btn-primary" id="cookieAcceptAll">Приемам всички</button>',

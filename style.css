@@ -2781,6 +2781,10 @@ form[aria-busy="true"] button {
 
 .cookie-btn-text {
   background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
   color: var(--color-ink-soft);
   text-decoration: underline;
   padding: 9px 12px;
@@ -3382,4 +3386,153 @@ form[aria-busy="true"] button {
     background-position: 0 0, var(--ph-pos);
     background-repeat: no-repeat;
   }
+}
+
+/* =========================================================
+   Меню на телефон: бутони за обаждане и консултация, адрес
+   ========================================================= */
+.nav-mobile-extra {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body.nav-open .nav-mobile-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .nav-mobile-extra .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  .nav-mobile-extra .phone-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-extra-link {
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-primary);
+    padding: 6px 0;
+  }
+
+  .nav-extra-address {
+    margin: 4px auto 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--color-ink-faint);
+  }
+}
+
+/* =========================================================
+   Банер за бисквитките на телефон — по-компактен
+   ========================================================= */
+@media (max-width: 768px) {
+  .cookie-banner {
+    padding: 14px 16px;
+  }
+
+  .cookie-banner-title {
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .cookie-banner-text {
+    font-size: 0.86rem;
+    margin-bottom: 12px;
+  }
+
+  .cookie-banner-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cookie-banner-actions .cookie-btn {
+    padding: 10px 8px;
+    font-size: 0.86rem;
+  }
+
+  .cookie-banner-actions .cookie-btn-text {
+    grid-column: 1 / -1;
+    padding: 2px 0 0;
+    font-size: 0.84rem;
+  }
+}
+
+/* =========================================================
+   Сгъваеми дълги списъци (само на телефон)
+   ========================================================= */
+.list-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .service-items-list.is-collapsed .service-item-row:nth-child(n+7) {
+    display: none;
+  }
+
+  .list-toggle {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--color-primary-tint);
+    color: var(--color-primary);
+    border: none;
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .list-toggle::after {
+    content: " ↓";
+  }
+
+  .list-toggle[aria-expanded="true"]::after {
+    content: " ↑";
+  }
+}
+
+/* =========================================================
+   Карти с предимства на телефон: иконата до заглавието
+   ========================================================= */
+@media (max-width: 760px) {
+  .stat-highlight-card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    padding: 18px;
+  }
+
+  .stat-highlight-icon {
+    margin-bottom: 0;
+  }
+
+  .stat-highlight-card h3 {
+    margin-bottom: 0;
+    font-size: 1.08rem;
+  }
+
+  .stat-highlight-card p {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+  }
+}
+
+/* Връзка „Как да стигнете“ до адреса */
+.map-link {
+  margin-top: 8px;
+  font-size: 0.92rem;
 }
