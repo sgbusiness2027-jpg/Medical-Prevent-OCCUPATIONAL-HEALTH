@@ -3536,3 +3536,6 @@ form[aria-busy="true"] button {
   margin-top: 8px;
   font-size: 0.92rem;
 }
+
+/* Работно време под телефона в лентата под видеото */
+.intro-hours{display:inline-block;margin-top:2px;font-size:.88em;color:var(--color-ink-faint);}

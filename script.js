@@ -13,7 +13,7 @@ var CONFIG = {
   city: 'гр. Русе',
   address: 'гр. Русе, ул. „Капитан лейтенант Евстатий Винаров“ № 10, Бизнес център „Дунав 10“, ет. 3, офиси № 113 и 114',
   addressShort: 'гр. Русе, ул. „Кап. лейт. Евстатий Винаров“ № 10, ет. 3',
-  workingHours: 'Понеделник – Петък: 09:00 – 18:00 ч.',
+  workingHours: 'Понеделник – Петък: 08:00 – 17:00 ч.',
   thankYouUrl: 'blagodarnost.html',
   // Google Analytics 4 Measurement ID — заменете с реалния GA4 код при пускане (напр. G-ABC123XYZ)
   gaMeasurementId: 'G-XXXXXXXXXX'
@@ -660,9 +660,14 @@ function initStickyMobileCTA() {
   const isInquiryPage = currentPath === 'kontakti.html';
   const inquiryHref = isInquiryPage ? '#contact-form' : 'kontakti.html';
 
+  // Номерът се взима от телефона в хедъра на страницата (ако има), за да съвпада винаги с него
+  const headerPhone = document.querySelector('.site-header .phone-link[href^="tel:"]');
+  const ctaTel = headerPhone ? headerPhone.getAttribute('href').replace('tel:', '') : CONFIG.phoneTel;
+  const ctaLabel = headerPhone && headerPhone.getAttribute('aria-label') ? headerPhone.getAttribute('aria-label') : 'Обадете се на ' + CONFIG.phoneDisplay;
+
   ctaBar.innerHTML = [
     '<div class="sticky-mobile-cta-inner">',
-    '  <a class="sticky-mobile-cta-btn sticky-mobile-cta-phone" href="tel:' + CONFIG.phoneTel + '" aria-label="Обадете се на ' + CONFIG.phoneDisplay + '">',
+    '  <a class="sticky-mobile-cta-btn sticky-mobile-cta-phone" href="tel:' + ctaTel + '" aria-label="' + ctaLabel + '">',
     '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
     '    <span>Обади се</span>',
     '  </a>',
