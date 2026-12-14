@@ -9,12 +9,16 @@ var CONFIG = {
   legalEntity: '„Медикъл Превент“ ЕООД',
   phoneDisplay: '0884 299 480',
   phoneTel: '+359884299480',
-  email: 'stm.medprevent@gmail.com',
+  // ВРЕМЕННО ЗА ТЕСТ — върнете на 'stm.medprevent@gmail.com' преди предаване на сайта
+  email: 'stefanovstefan562@gmail.com',
   city: 'гр. Русе',
   address: 'гр. Русе, ул. „Капитан лейтенант Евстатий Винаров“ № 10, Бизнес център „Дунав 10“, ет. 3, офиси № 113 и 114',
   addressShort: 'гр. Русе, ул. „Кап. лейт. Евстатий Винаров“ № 10, ет. 3',
   workingHours: 'Понеделник – Петък: 08:00 – 17:00 ч.',
   thankYouUrl: 'blagodarnost.html',
+  // Адрес на Google Apps Script, който записва отзивите в Google Таблица (виж za-klienta/ИНСТРУКЦИИ.md).
+  // Докато е празно, отзивите се изпращат само по имейл.
+  feedbackSheetUrl: '',
   // Google Analytics 4 Measurement ID — заменете с реалния GA4 код при пускане (напр. G-ABC123XYZ)
   gaMeasurementId: 'G-XXXXXXXXXX'
 };
@@ -417,6 +421,18 @@ function initFeedbackForm() {
 
     setFormLoadingState(form, submitBtn, true);
 
+    saveFeedbackToSheet({
+      rating: stars,
+      ratingLabel: rating.getAttribute('data-label') || '',
+      service: payload['Услуга'],
+      liked: payload['Отзив'],
+      improve: payload['Какво да подобрим'],
+      name: payload['Име'],
+      company: payload['Фирма'],
+      email: payload['Имейл за отговор'],
+      publish: payload['Съгласие за публикуване на сайта']
+    });
+
     sendInquiry(payload)
       .then(function () {
         trackAnalyticsEvent('feedback_submitted', 'feedback_form', String(stars));
@@ -583,6 +599,23 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+/**
+ * Записва отзива като нов ред в Google Таблица (чрез Google Apps Script).
+ * Работи паралелно с имейла: ако таблицата не е настроена или не отговори,
+ * отзивът пак пристига по имейл и посетителят не вижда грешка.
+ */
+function saveFeedbackToSheet(data) {
+  if (!CONFIG.feedbackSheetUrl) return;
+  try {
+    fetch(CONFIG.feedbackSheetUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).catch(function () { /* имейлът остава резервен канал */ });
+  } catch (e) { /* без грешка за посетителя */ }
 }
 
 function sendInquiry(payload) {
