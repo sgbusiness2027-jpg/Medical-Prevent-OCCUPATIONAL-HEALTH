@@ -16,6 +16,10 @@ var CONFIG = {
   addressShort: 'гр. Русе, ул. „Кап. лейт. Евстатий Винаров“ № 10, ет. 3',
   workingHours: 'Понеделник – Петък: 08:00 – 17:00 ч.',
   thankYouUrl: 'blagodarnost.html',
+  // Ключ от web3forms.com — формите изпращат писмата на имейла, за който е издаден ключът.
+  // Ключът не е тайна (по замисъл стои в кода на сайта). Виж za-klienta/ИНСТРУКЦИИ.md.
+  // ВРЕМЕННО ЗА ТЕСТ — ключ за stefanovstefan562@gmail.com; при предаване сменете с ключа за stm.medprevent@gmail.com
+  web3formsKey: '7a176936-3d80-4008-8a20-e06f6b1c19b0',
   // Адрес на Google Apps Script, който записва отзивите в Google Таблица (виж za-klienta/ИНСТРУКЦИИ.md).
   // Докато е празно, отзивите се изпращат само по имейл.
   feedbackSheetUrl: '',
@@ -618,22 +622,64 @@ function saveFeedbackToSheet(data) {
   } catch (e) { /* без грешка за посетителя */ }
 }
 
+// Етикети на полетата от формата за контакт, както да се виждат в имейла
+var INQUIRY_LABELS = {
+  name: 'Име',
+  phone: 'Телефон',
+  email: 'Имейл',
+  company: 'Фирма',
+  service: 'Услуга',
+  message: 'Съобщение'
+};
+
+/**
+ * Изпраща формата по имейл чрез Web3Forms (api.web3forms.com).
+ * Писмото отива на имейла, за който е издаден ключът CONFIG.web3formsKey.
+ * Ако сървърът не отговори до 20 секунди, се показва резервният вариант (mailto).
+ */
 function sendInquiry(payload) {
-  return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONTACT_EMAIL), {
+  if (!CONFIG.web3formsKey) {
+    if (window.console) console.warn('Web3Forms: липсва ключ (CONFIG.web3formsKey).');
+    return Promise.reject(new Error('no-key'));
+  }
+
+  var body = {
+    access_key: CONFIG.web3formsKey,
+    subject: payload._subject || ('Съобщение от сайта ' + CONFIG.brandName),
+    from_name: 'Сайт ' + CONFIG.brandName,
+    botcheck: false
+  };
+  var replyTo = payload._replyto || payload.email;
+  if (replyTo) body.replyto = replyTo;
+
+  Object.keys(payload).forEach(function (key) {
+    if (key.charAt(0) === '_') return;
+    body[INQUIRY_LABELS[key] || key] = payload[key];
+  });
+
+  var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+
+  return fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json'
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(body),
+    signal: controller ? controller.signal : undefined
   }).then(function (response) {
-    if (!response.ok) throw new Error('network');
-    return response.json();
+    return response.json().catch(function () { return {}; });
   }).then(function (data) {
-    if (data && (data.success === true || data.success === 'true')) {
+    if (timer) clearTimeout(timer);
+    if (data && data.success === true) {
       return 'sent';
     }
+    if (window.console && data && data.message) console.warn('Web3Forms:', data.message);
     throw new Error('rejected');
+  }, function (err) {
+    if (timer) clearTimeout(timer);
+    throw err;
   });
 }
 

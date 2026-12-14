@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
+  <title>Филтри за писмата от сайта на Медикъл Превент</title>
+  <entry>
+    <category term='filter'></category>
+    <title>Отзиви от сайта</title>
+    <content></content>
+    <apps:property name='subject' value='"Нов отзив от сайта"'/>
+    <apps:property name='label' value='Сайт/Отзиви'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+    <apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+    <apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>Запитвания от сайта</title>
+    <content></content>
+    <apps:property name='subject' value='"Ново запитване от сайта"'/>
+    <apps:property name='label' value='Сайт/Запитвания'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+    <apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+    <apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+  </entry>
+</feed>
