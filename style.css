@@ -1114,40 +1114,6 @@ section {
 }
 
 /* =========================================================
-   Partners strip
-   ========================================================= */
-
-.partners-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 20px;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 46px;
-  margin-top: 46px;
-  border-top: 1px solid var(--color-line);
-}
-
-.partner-mark {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  color: var(--color-ink-soft);
-  font-weight: 700;
-  background: var(--color-paper);
-  padding: 12px 22px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  transition: all 0.25s ease;
-}
-
-.partner-mark:hover {
-  border-color: var(--color-accent);
-  color: var(--color-primary);
-  box-shadow: 0 4px 16px rgba(124, 196, 238, 0.2);
-  transform: translateY(-3px);
-}
-
-/* =========================================================
    Blog teasers
    ========================================================= */
 
@@ -1396,30 +1362,13 @@ section {
   border-bottom: none;
 }
 
-/* Контакти: снимката е на цялата ширина като лента отдолу (иконите, лаптопът, телефонът),
-   а текстът стои над нея върху светлия фон, който плавно преминава в снимката */
-.page-head.page-head--contacts {
-  --contacts-img-h: calc(100vw * 0.4208); /* 808 / 1920 — височина на снимката при пълна ширина */
-  background-color: var(--color-bg);
+/* Контакти: същият стил като „За нас“ и „Блог“ — бял текст върху тъмносинята снимка.
+   Иконите са долу вляво, лаптопът и телефонът — вдясно, затова снимката е закачена отдолу. */
+.page-head-photo--contacts {
   background-image:
-    linear-gradient(180deg,
-      var(--color-bg) 0%,
-      var(--color-bg) calc(100% - var(--contacts-img-h) * 0.95),
-      rgba(242, 245, 248, 0) calc(100% - var(--contacts-img-h) * 0.55)),
-    url('kontakti-bg.jpg?v=2');
-  background-size: 100% 100%, 100% auto;
-  background-position: 0 0, center bottom;
-  background-repeat: no-repeat;
-  padding-bottom: calc(var(--contacts-img-h) * 0.5 + 24px);
-}
-
-@media (max-width: 600px) {
-  .page-head.page-head--contacts {
-    /* На телефон снимката е 1.3 пъти по-широка от екрана, за да не са иконите миниатюрни */
-    --contacts-img-h: calc(100vw * 0.4208 * 1.3);
-    background-size: 100% 100%, 130% auto;
-    background-position: 0 0, 25% bottom;
-  }
+    linear-gradient(90deg, rgba(22, 36, 52, 0.78) 0%, rgba(38, 60, 84, 0.5) 50%, rgba(38, 60, 84, 0.15) 100%),
+    url('kontakti-bg.jpg?v=3');
+  background-position: center 80%;
 }
 
 /* Блог: хората са вдясно, затова затъмняваме повече отляво, където е текстът */
@@ -1488,30 +1437,6 @@ section {
 
 .prose li {
   margin-bottom: 0.5em;
-}
-
-.checklist {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 14px;
-}
-
-.checklist li {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 14px;
-  color: var(--color-ink-soft);
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.checklist li::before {
-  content: "✓";
-  color: var(--color-accent);
-  font-weight: bold;
-  font-size: 1.05rem;
 }
 
 .two-col {
@@ -2360,11 +2285,6 @@ form.contact-form {
   .site-header .phone-link {
     font-size: 0.82rem;
     padding: 6px 9px;
-  }
-
-  .partner-mark {
-    width: 100%;
-    text-align: center;
   }
 }
 
@@ -3271,25 +3191,6 @@ form[aria-busy="true"] button {
     gap: 14px;
   }
 
-  /* Партньори: равни етикети в две колони */
-  .partners-strip {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    padding-top: 28px;
-    margin-top: 28px;
-  }
-
-  .partner-mark {
-    text-align: center;
-    padding: 11px 10px;
-    font-size: 0.95rem;
-  }
-
-  .partner-mark:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
   /* Блог: етикетите не се разтягат на цялата ширина */
   .blog-item {
     padding: 22px 4px;
@@ -3370,6 +3271,11 @@ form[aria-busy="true"] button {
   .page-head.page-head-photo--blog {
     --ph-img: url('blog-bg.jpg');
     --ph-pos: 78% center;
+  }
+
+  .page-head.page-head-photo--contacts {
+    --ph-img: url('kontakti-bg.jpg?v=3');
+    --ph-pos: 30% bottom;
   }
 
   .page-head.page-head-photo::before {
@@ -3539,3 +3445,30 @@ form[aria-busy="true"] button {
 
 /* Работно време под телефона в лентата под видеото */
 .intro-hours{display:inline-block;margin-top:2px;font-size:.88em;color:var(--color-ink-faint);}
+
+/* Начална страница, телефон: трите карти до формата за отзив — по-компактни,
+   за да не удължават много секцията */
+@media (max-width: 768px) {
+  .home-feedback .contact-facts-list {
+    gap: 10px;
+  }
+  .home-feedback .contact-fact {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .home-feedback .contact-fact-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .home-feedback .contact-fact-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .home-feedback .contact-fact h4 {
+    margin-bottom: 4px;
+  }
+  .home-feedback .contact-fact div > div {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+}

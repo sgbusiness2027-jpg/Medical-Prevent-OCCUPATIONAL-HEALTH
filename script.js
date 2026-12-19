@@ -6,23 +6,13 @@
  */
 var CONFIG = {
   brandName: 'Медикъл Превент',
-  legalEntity: '„Медикъл Превент“ ЕООД',
   phoneDisplay: '0884 299 480',
   phoneTel: '+359884299480',
-  // ВРЕМЕННО ЗА ТЕСТ — върнете на 'stm.medprevent@gmail.com' преди предаване на сайта
-  email: 'stefanovstefan562@gmail.com',
-  city: 'гр. Русе',
-  address: 'гр. Русе, ул. „Капитан лейтенант Евстатий Винаров“ № 10, Бизнес център „Дунав 10“, ет. 3, офиси № 113 и 114',
-  addressShort: 'гр. Русе, ул. „Кап. лейт. Евстатий Винаров“ № 10, ет. 3',
-  workingHours: 'Понеделник – Петък: 08:00 – 17:00 ч.',
+  email: 'stm.medprevent@gmail.com',
   thankYouUrl: 'blagodarnost.html',
   // Ключ от web3forms.com — формите изпращат писмата на имейла, за който е издаден ключът.
   // Ключът не е тайна (по замисъл стои в кода на сайта). Виж za-klienta/ИНСТРУКЦИИ.md.
-  // ВРЕМЕННО ЗА ТЕСТ — ключ за stefanovstefan562@gmail.com; при предаване сменете с ключа за stm.medprevent@gmail.com
-  web3formsKey: '7a176936-3d80-4008-8a20-e06f6b1c19b0',
-  // Адрес на Google Apps Script, който записва отзивите в Google Таблица (виж za-klienta/ИНСТРУКЦИИ.md).
-  // Докато е празно, отзивите се изпращат само по имейл.
-  feedbackSheetUrl: '',
+  web3formsKey: '13048b6a-5e82-4f3e-bed4-5b720b4c6e65',
   // Google Analytics 4 Measurement ID — заменете с реалния GA4 код при пускане (напр. G-ABC123XYZ)
   gaMeasurementId: 'G-XXXXXXXXXX'
 };
@@ -287,7 +277,7 @@ function initContactForm() {
       company: companyInput ? companyInput.value.trim() : '',
       service: serviceInput ? serviceInput.value : '',
       message: messageInput ? messageInput.value.trim() : '',
-      _subject: 'Ново запитване от сайта ' + CONFIG.brandName + ' (' + nameInput.value.trim() + ')'
+      _subject: '📩 Запитване — ' + nameInput.value.trim()
     };
 
     // ==========================================
@@ -417,25 +407,13 @@ function initFeedbackForm() {
       'Фирма': companyInput && companyInput.value.trim() ? companyInput.value.trim() : '—',
       'Имейл за отговор': emailInput && emailInput.value.trim() ? emailInput.value.trim() : '—',
       'Съгласие за публикуване на сайта': publishInput && publishInput.checked ? 'ДА' : 'НЕ',
-      _subject: 'Нов отзив от сайта — ' + stars + '/5 звезди'
+      _subject: '⭐ Отзив — ' + stars + '/5 звезди'
     };
     if (emailInput && emailInput.value.trim()) {
       payload._replyto = emailInput.value.trim();
     }
 
     setFormLoadingState(form, submitBtn, true);
-
-    saveFeedbackToSheet({
-      rating: stars,
-      ratingLabel: rating.getAttribute('data-label') || '',
-      service: payload['Услуга'],
-      liked: payload['Отзив'],
-      improve: payload['Какво да подобрим'],
-      name: payload['Име'],
-      company: payload['Фирма'],
-      email: payload['Имейл за отговор'],
-      publish: payload['Съгласие за публикуване на сайта']
-    });
 
     sendInquiry(payload)
       .then(function () {
@@ -603,23 +581,6 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
-}
-
-/**
- * Записва отзива като нов ред в Google Таблица (чрез Google Apps Script).
- * Работи паралелно с имейла: ако таблицата не е настроена или не отговори,
- * отзивът пак пристига по имейл и посетителят не вижда грешка.
- */
-function saveFeedbackToSheet(data) {
-  if (!CONFIG.feedbackSheetUrl) return;
-  try {
-    fetch(CONFIG.feedbackSheetUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(data)
-    }).catch(function () { /* имейлът остава резервен канал */ });
-  } catch (e) { /* без грешка за посетителя */ }
 }
 
 // Етикети на полетата от формата за контакт, както да се виждат в имейла
