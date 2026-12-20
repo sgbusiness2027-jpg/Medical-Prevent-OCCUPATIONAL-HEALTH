@@ -1551,16 +1551,6 @@ form.contact-form {
   box-shadow: 0 0 0 3px #FDF0ED;
 }
 
-.coming-soon {
-  font-size: 0.86rem;
-  color: var(--color-ink-faint);
-  font-weight: 600;
-  padding: 6px 12px;
-  background: var(--color-bg-alt);
-  border-radius: var(--radius);
-  white-space: nowrap;
-}
-
 .faq-list {
   display: grid;
   gap: 12px;
@@ -3049,8 +3039,7 @@ form[aria-busy="true"] button {
     padding: 22px 4px;
   }
 
-  .blog-item .meta,
-  .blog-item .coming-soon {
+  .blog-item .meta {
     justify-self: start;
   }
 
@@ -3276,7 +3265,7 @@ form[aria-busy="true"] button {
   font-size: 0.92rem;
 }
 
-.intro-hours{display:inline-block;margin-top:2px;font-size:.88em;color:var(--color-ink-faint);}
+.intro-hours{display:inline-block;margin-top:2px;}
 
 @media (max-width: 768px) {
   .home-feedback .contact-facts-list {
@@ -3300,5 +3289,32 @@ form[aria-busy="true"] button {
   .home-feedback .contact-fact div > div {
     font-size: 0.92rem;
     line-height: 1.45;
+  }
+}
+
+.blog-empty {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 48px 32px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.blog-empty h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  margin-bottom: 22px;
+}
+
+.blog-empty p {
+  color: var(--color-ink-soft);
+  margin: 0 auto 24px;
+  max-width: 520px;
+}
+
+@media (max-width: 600px) {
+  .blog-empty {
+    padding: 32px 20px;
   }
 }
