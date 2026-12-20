@@ -1,19 +1,12 @@
-// Медикъл Превент — клиентска логика, интерактивност, бисквитки и аналитика
 'use strict';
 
-/**
- * 0. Централизирана конфигурация за контакт и аналитика
- */
 var CONFIG = {
   brandName: 'Медикъл Превент',
   phoneDisplay: '0884 299 480',
   phoneTel: '+359884299480',
   email: 'stm.medprevent@gmail.com',
   thankYouUrl: 'blagodarnost.html',
-  // Ключ от web3forms.com — формите изпращат писмата на имейла, за който е издаден ключът.
-  // Ключът не е тайна (по замисъл стои в кода на сайта). Виж za-klienta/ИНСТРУКЦИИ.md.
   web3formsKey: '13048b6a-5e82-4f3e-bed4-5b720b4c6e65',
-  // Google Analytics 4 Measurement ID — заменете с реалния GA4 код при пускане (напр. G-ABC123XYZ)
   gaMeasurementId: 'G-XXXXXXXXXX'
 };
 
@@ -32,9 +25,6 @@ document.addEventListener('DOMContentLoaded', function () {
   initAnalyticsTracking();
 });
 
-/**
- * 1. Мобилна навигация и меню
- */
 function initNavigation() {
   const toggle = document.querySelector('.nav-toggle');
   const mainNav = document.querySelector('.main-nav');
@@ -128,9 +118,6 @@ function initNavigation() {
   });
 }
 
-/**
- * 2. Интелигентно маркиране на активната страница в навигацията
- */
 function initActiveLinks() {
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   const navLinks = document.querySelectorAll('.main-nav a.nav-link');
@@ -172,9 +159,6 @@ function initActiveLinks() {
   });
 }
 
-/**
- * 3. Контактна форма — валидация с Inline Error States и Loading State
- */
 function initContactForm() {
   const form = document.querySelector('#contact-form');
   if (!form) return;
@@ -190,7 +174,6 @@ function initContactForm() {
   const consentInput = form.querySelector('#consent');
   const submitBtn = form.querySelector('button[type="submit"]');
 
-  // Динамично изчистване на грешки при въвеждане (Live Feedback)
   [nameInput, phoneInput, emailInput, companyInput, messageInput].forEach(function (input) {
     if (!input) return;
     input.addEventListener('input', function () {
@@ -227,34 +210,29 @@ function initContactForm() {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    // Изчистване на съществуващите съобщения за грешки
     clearAllFieldErrors(form);
 
     let hasErrors = false;
     let firstInvalidInput = null;
 
-    // 1. Валидация на име
     if (!nameInput || nameInput.value.trim().length < 2) {
       setFieldError(nameInput, 'Моля, въведете Вашето име (минимум 2 символа).');
       hasErrors = true;
       if (!firstInvalidInput) firstInvalidInput = nameInput;
     }
 
-    // 2. Валидация на телефон
     if (!phoneInput || !isValidPhone(phoneInput.value)) {
       setFieldError(phoneInput, 'Моля, въведете коректен телефонен номер (напр. 0888 123 456).');
       hasErrors = true;
       if (!firstInvalidInput) firstInvalidInput = phoneInput;
     }
 
-    // 3. Валидация на имейл
     if (!emailInput || !isValidEmail(emailInput.value)) {
       setFieldError(emailInput, 'Моля, въведете валиден имейл адрес (напр. info@firma.bg).');
       hasErrors = true;
       if (!firstInvalidInput) firstInvalidInput = emailInput;
     }
 
-    // 4. Валидация на съгласие
     if (consentInput && !consentInput.checked) {
       setFieldError(consentInput, 'Необходимо е да потвърдите съгласието за обработка на лични данни.');
       hasErrors = true;
@@ -280,20 +258,15 @@ function initContactForm() {
       _subject: '📩 Запитване — ' + nameInput.value.trim()
     };
 
-    // ==========================================
-    // LOADING STATE: спинър, деактивиране на форма
-    // ==========================================
     setFormLoadingState(form, submitBtn, true);
 
     sendInquiry(payload)
       .then(function (result) {
         setFormLoadingState(form, submitBtn, false);
 
-        // Track conversion in Analytics
         trackAnalyticsEvent('generate_lead', 'contact_form', payload.service || 'Общо запитване');
 
         if (result === 'sent') {
-          // Пренасочване към Thank-You страницата
           window.location.href = CONFIG.thankYouUrl;
           return;
         }
@@ -317,9 +290,6 @@ function initContactForm() {
   });
 }
 
-/**
- * Обратна връзка — оценка със звезди, валидация и изпращане към имейла на службата
- */
 function initFeedbackForm() {
   const form = document.querySelector('#feedback-form');
   if (!form) return;
@@ -444,10 +414,6 @@ function initFeedbackForm() {
   });
 }
 
-/**
- * Дълги списъци в страниците за услугите — на телефон се показват първите 6 точки
- * и бутон „Покажи всички“. На компютър бутонът е скрит и списъкът е цял.
- */
 function initCollapsibleLists() {
   const VISIBLE = 6;
   document.querySelectorAll('.service-items-list').forEach(function (list) {
@@ -583,7 +549,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-// Етикети на полетата от формата за контакт, както да се виждат в имейла
 var INQUIRY_LABELS = {
   name: 'Име',
   phone: 'Телефон',
@@ -593,11 +558,6 @@ var INQUIRY_LABELS = {
   message: 'Съобщение'
 };
 
-/**
- * Изпраща формата по имейл чрез Web3Forms (api.web3forms.com).
- * Писмото отива на имейла, за който е издаден ключът CONFIG.web3formsKey.
- * Ако сървърът не отговори до 20 секунди, се показва резервният вариант (mailto).
- */
 function sendInquiry(payload) {
   if (!CONFIG.web3formsKey) {
     if (window.console) console.warn('Web3Forms: липсва ключ (CONFIG.web3formsKey).');
@@ -683,14 +643,11 @@ function showFormAlert(form, message, type) {
   alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-/**
- * 4. Sticky Mobile Call-to-Action Bar
- */
 function initStickyMobileCTA() {
   if (document.querySelector('.sticky-mobile-cta')) return;
 
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  if (currentPath === 'blagodarnost.html') return; // На thank-you страницата няма нужда от дублиран sticky CTA
+  if (currentPath === 'blagodarnost.html') return;
 
   const ctaBar = document.createElement('div');
   ctaBar.className = 'sticky-mobile-cta';
@@ -700,7 +657,6 @@ function initStickyMobileCTA() {
   const isInquiryPage = currentPath === 'kontakti.html';
   const inquiryHref = isInquiryPage ? '#contact-form' : 'kontakti.html';
 
-  // Номерът се взима от телефона в хедъра на страницата (ако има), за да съвпада винаги с него
   const headerPhone = document.querySelector('.site-header .phone-link[href^="tel:"]');
   const ctaTel = headerPhone ? headerPhone.getAttribute('href').replace('tel:', '') : CONFIG.phoneTel;
   const ctaLabel = headerPhone && headerPhone.getAttribute('aria-label') ? headerPhone.getAttribute('aria-label') : 'Обадете се на ' + CONFIG.phoneDisplay;
@@ -734,9 +690,6 @@ function initStickyMobileCTA() {
   }
 }
 
-/**
- * 5. Hero видео: скорост, достъпност и резервен фон
- */
 function initHeroVideo() {
   const video = document.querySelector('.hero-photo');
   if (!video || video.tagName !== 'VIDEO') return;
@@ -760,9 +713,6 @@ function initHeroVideo() {
   video.playbackRate = 0.7;
 }
 
-/**
- * 6. Скрол ефекти: хедър сянка и бутон „Към началото“
- */
 function initScrollEffects() {
   const header = document.querySelector('.site-header');
   const scrollTopBtn = document.getElementById('scrollTopBtn');
@@ -808,9 +758,6 @@ function initScrollEffects() {
   }
 }
 
-/**
- * 7. GDPR / ePrivacy Банер за бисквитки и Модален прозорец за настройки
- */
 function initCookieConsent() {
   const STORAGE_KEY = 'medprevent_cookie_consent';
 
@@ -829,7 +776,6 @@ function initCookieConsent() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(consentObj));
     } catch (e) {}
 
-    // При активиране на аналитични бисквитки задействаме GA4
     if (consentObj.analytics) {
       enableAnalytics();
     } else {
@@ -839,17 +785,14 @@ function initCookieConsent() {
 
   const existingConsent = getStoredConsent();
 
-  // Ако има дадено съгласие, прилагаме го
   if (existingConsent) {
     if (existingConsent.analytics) {
       enableAnalytics();
     }
   } else {
-    // Показваме банера за бисквитки
     showCookieBanner();
   }
 
-  // Закачаме тригери за отваряне на настройките от футъра и страницата за поверителност
   document.querySelectorAll('.cookie-settings-trigger, #openCookieSettings, #policyCookieSettings').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
@@ -970,21 +913,16 @@ function initCookieConsent() {
   }
 }
 
-/**
- * 8. Analytics: Google Analytics 4 интеграция с проследяване на събития
- */
 function enableAnalytics() {
   if (window.gaInitialized) return;
   window.gaInitialized = true;
 
   const gaId = CONFIG.gaMeasurementId;
   if (!gaId || gaId === 'G-XXXXXXXXXX') {
-    // В dev/placeholder режим отбелязваме готовността
     console.info('[Analytics] Съгласието за аналитика е активно. Замени ' + gaId + ' с реален GA4 ID в CONFIG.');
     return;
   }
 
-  // Зареждане на Google Analytics gtag.js
   const script = document.createElement('script');
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
@@ -1003,7 +941,6 @@ function enableAnalytics() {
 
 function disableAnalytics() {
   window.gaInitialized = false;
-  // Ако съществуват GA бисквитки, могат да бъдат експирирани при поискване
 }
 
 function trackAnalyticsEvent(eventName, category, label) {
@@ -1013,20 +950,17 @@ function trackAnalyticsEvent(eventName, category, label) {
       event_label: label || ''
     });
   } else {
-    // Безопасен fallback за дебъг
     console.log('[Analytics Event]', eventName, { category: category, label: label });
   }
 }
 
 function initAnalyticsTracking() {
-  // Автоматично проследяване на кликове върху телефон
   document.querySelectorAll('a[href^="tel:"]').forEach(function (telLink) {
     telLink.addEventListener('click', function () {
       trackAnalyticsEvent('click_phone', 'contact', telLink.getAttribute('href'));
     });
   });
 
-  // Автоматично проследяване на кликове върху имейл
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (mailLink) {
     mailLink.addEventListener('click', function () {
       trackAnalyticsEvent('click_email', 'contact', mailLink.getAttribute('href'));
