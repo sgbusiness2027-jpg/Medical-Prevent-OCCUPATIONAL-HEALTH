@@ -1286,10 +1286,10 @@ section {
 
 .page-head-photo {
   padding: 90px 0 80px;
-  background-color: #2E3A46;
+  background-color: #DCEBF7;
   background-image:
-    linear-gradient(115deg, rgba(22, 36, 52, 0.76) 0%, rgba(38, 60, 84, 0.48) 50%, rgba(38, 60, 84, 0.2) 100%),
-    url('trudova-medicina-bg.jpg');
+    linear-gradient(90deg, rgba(236, 246, 254, 0.9) 0%, rgba(228, 243, 254, 0.84) 38%, rgba(214, 237, 253, 0.66) 50%, rgba(214, 235, 250, 0) 66%),
+    url('trudova-medicina-bg.jpg?v=6');
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;
@@ -1297,39 +1297,56 @@ section {
 }
 
 .page-head-photo--contacts {
+  padding: 60px 0 clamp(170px, 14vw, 270px);
   background-image:
-    linear-gradient(90deg, rgba(22, 36, 52, 0.78) 0%, rgba(38, 60, 84, 0.5) 50%, rgba(38, 60, 84, 0.15) 100%),
-    url('kontakti-bg.jpg?v=3');
-  background-position: center 80%;
+    linear-gradient(180deg, rgba(240, 247, 253, 0.55) 0%, rgba(236, 245, 252, 0.5) 52%, rgba(236, 245, 252, 0) 70%),
+    url('kontakti-bg.jpg?v=7');
+  background-position: center 35%;
+}
+
+.page-head-photo.page-head-photo--blog h1 {
+  max-width: 600px;
+}
+
+.page-head-photo.page-head-photo--contacts h1 {
+  max-width: 760px;
+}
+
+@media (min-width: 1500px) {
+  .page-head-photo--contacts {
+    background-position: center 60%;
+  }
 }
 
 .page-head-photo--blog {
   background-image:
-    linear-gradient(90deg, rgba(22, 36, 52, 0.8) 0%, rgba(38, 60, 84, 0.55) 45%, rgba(38, 60, 84, 0.18) 100%),
-    url('blog-bg.jpg');
+    linear-gradient(90deg, rgba(232, 245, 255, 0.92) 0%, rgba(222, 241, 255, 0.86) 36%, rgba(208, 235, 254, 0.68) 49%, rgba(200, 231, 253, 0) 64%),
+    url('blog-bg.jpg?v=6');
   background-position: 70% center;
 }
 
 .page-head-photo .breadcrumbs,
 .page-head-photo .breadcrumbs a {
-  color: rgba(255, 255, 255, 0.75);
-  border-bottom-color: rgba(255, 255, 255, 0.4);
+  color: #2F587C;
+  border-bottom-color: rgba(47, 88, 124, 0.4);
 }
 
 .page-head-photo .breadcrumbs a:hover {
-  color: #fff;
+  color: var(--color-primary-dark);
 }
 
 .page-head-photo .kicker {
-  color: var(--color-accent-soft);
+  color: var(--color-primary-dark);
 }
 
 .page-head-photo h1 {
-  color: #fff;
+  color: #0C1B33;
+  max-width: 640px;
 }
 
 .page-head-photo p.lede {
-  color: rgba(255, 255, 255, 0.9);
+  color: #22384F;
+  max-width: 580px;
 }
 
 .breadcrumbs {
@@ -1893,17 +1910,6 @@ form.contact-form {
   gap: 18px;
   margin-top: 28px;
   flex-wrap: wrap;
-}
-
-.page-head-photo .page-head-actions .phone-link {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.6);
-}
-
-.page-head-photo .page-head-actions .phone-link:hover {
-  background: #fff;
-  color: var(--color-primary-dark);
-  border-color: #fff;
 }
 
 .error-page {
@@ -3091,25 +3097,26 @@ form[aria-busy="true"] button {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .page-head.page-head-photo {
-    --ph-img: url('trudova-medicina-bg.jpg');
+    --ph-img: url('trudova-medicina-bg.jpg?v=6');
     --ph-pos: right center;
-    --ph-band: 46vw;
+    --ph-band: min(46vw, 340px);
     position: relative;
-    background-image: linear-gradient(165deg, #22394F 0%, #2C4966 100%);
+    background-image: linear-gradient(180deg, #E6F1FA 0%, #F2F5F8 100%);
     background-size: auto;
     background-position: 0 0;
     padding-top: calc(var(--ph-band) + 28px);
+    padding-bottom: 46px;
   }
 
   .page-head.page-head-photo--blog {
-    --ph-img: url('blog-bg.jpg');
+    --ph-img: url('blog-bg.jpg?v=6');
     --ph-pos: 78% center;
   }
 
   .page-head.page-head-photo--contacts {
-    --ph-img: url('kontakti-bg.jpg?v=3');
+    --ph-img: url('kontakti-bg.jpg?v=7');
     --ph-pos: 30% bottom;
   }
 
@@ -3121,7 +3128,7 @@ form[aria-busy="true"] button {
     right: 0;
     height: var(--ph-band);
     background-image:
-      linear-gradient(180deg, rgba(34, 57, 79, 0) 55%, rgba(34, 57, 79, 0.85) 100%),
+      linear-gradient(180deg, rgba(230, 241, 250, 0) 70%, rgba(230, 241, 250, 1) 100%),
       var(--ph-img);
     background-size: auto, cover;
     background-position: 0 0, var(--ph-pos);
