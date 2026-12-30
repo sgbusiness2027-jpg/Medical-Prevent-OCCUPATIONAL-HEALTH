@@ -1224,9 +1224,13 @@ section {
   gap: 10px;
 }
 
+.footer-grid li {
+  font-size: 0.94rem;
+}
+
 .footer-grid a {
   color: rgba(255, 255, 255, 0.70);
-  font-size: 0.94rem;
+  font-size: inherit;
   transition: color 0.18s ease, padding-left 0.18s ease;
 }
 
